@@ -34,7 +34,8 @@ menu "Configuration"
 
 choice
 	prompt "Basic Core"
-	default PACKAGE_$(PKG_NAME)_Basic_Core_All
+	default PACKAGE_$(PKG_NAME)_Basic_Core_All if aarch64||arm||i386||x86_64
+	default PACKAGE_$(PKG_NAME)_Basic_Core_Xray
 
 	config PACKAGE_$(PKG_NAME)_Basic_Core_Xray
 		tristate "Xray"
@@ -66,6 +67,8 @@ config PACKAGE_$(PKG_NAME)_Iptables_Transparent_Proxy
 	select PACKAGE_iptables-mod-tproxy
 	select PACKAGE_ip6tables-mod-nat
 	select PACKAGE_kmod-ipt-nat
+	select PACKAGE_xray-core
+	select PACKAGE_sing-box
 	default y if ! PACKAGE_firewall4
 
 config PACKAGE_$(PKG_NAME)_Nftables_Transparent_Proxy
@@ -77,6 +80,8 @@ config PACKAGE_$(PKG_NAME)_Nftables_Transparent_Proxy
 	select PACKAGE_kmod-nft-socket
 	select PACKAGE_kmod-nft-tproxy
 	select PACKAGE_kmod-nft-nat
+	select PACKAGE_xray-core
+	select PACKAGE_sing-box
 	default y if PACKAGE_firewall4
 
 config PACKAGE_$(PKG_NAME)_INCLUDE_Haproxy
