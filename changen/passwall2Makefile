@@ -34,8 +34,7 @@ menu "Configuration"
 
 choice
 	prompt "Basic Core"
-	default PACKAGE_$(PKG_NAME)_Basic_Core_All if aarch64||arm||i386||x86_64
-	default PACKAGE_$(PKG_NAME)_Basic_Core_Xray
+	default PACKAGE_$(PKG_NAME)_Basic_Core_All
 
 	config PACKAGE_$(PKG_NAME)_Basic_Core_Xray
 		tristate "Xray"
